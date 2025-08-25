@@ -1,0 +1,22 @@
+ const int soilMoisturePin = A0; 
+// Analog input pin for soil moisture sensor 
+const int ledPin = 13; 
+// LED indicator pin 
+const int threshold = 400; // Adjust this value based on your soil type
+ void setup() { 
+Serial.begin(9600);
+ pinMode(ledPin, OUTPUT);
+ }
+ void loop() { 
+int soilMoistureValue = analogRead(soilMoisturePin); 
+Serial.print("Soil Moisture Value: "); 
+Serial.println(soilMoistureValue);
+ if (soilMoistureValue < threshold) { 
+digitalWrite(ledPin, HIGH); 
+// Turn on LED if soil is dry Serial.println("Soil is Moist");
+ } 
+else { 
+digitalWrite(ledPin, LOW); 
+// Turn off LED if soil is moist Serial.println("Soil is Dry");
+ }
+ delay(1000); // Check moisture level every 1 second }
